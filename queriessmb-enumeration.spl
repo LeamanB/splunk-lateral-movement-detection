@@ -1,0 +1,9 @@
+index=windows EventCode=5140
+| stats 
+    dc(Share_Name) as unique_shares,
+    values(Share_Name) as shares_accessed,
+    count as total_accesses
+    by Account_Name, Source_Network_Address
+| where unique_shares >= 5
+| table Account_Name, Source_Network_Address, unique_shares, shares_accessed
+| sort - unique_shares

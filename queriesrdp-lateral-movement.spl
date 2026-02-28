@@ -1,0 +1,9 @@
+index=windows EventCode=4624 Logon_Type=10
+| stats 
+    dc(Workstation_Name) as unique_hosts,
+    values(Workstation_Name) as target_hosts,
+    count as total_sessions
+    by Account_Name, Source_Network_Address
+| where unique_hosts >= 3
+| table Account_Name, Source_Network_Address, unique_hosts, target_hosts
+| sort - unique_hosts
